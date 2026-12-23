@@ -1,0 +1,31 @@
+# Certification cards. Logos are in static/images/logos/.
+- issuer: The Open Group
+  logo: the-open-group.svg
+  held: [TOGAF Enterprise Architecture Foundation]
+- issuer: AWS
+  logo: aws.svg
+  held: [Certified Solutions Architect – Associate]
+- issuer: Red Hat
+  logo: red-hat.svg
+  wide: true
+  held:
+    - Red Hat Certified Architect (RHCA)
+    - Red Hat Certified Engineer (RHCE)
+    - Red Hat Certified System Administrator (RHCSA)
+    - Red Hat Certified OpenStack Administrator
+    - Red Hat Certified Virtualization Administrator
+    - Red Hat Certified Specialist in OpenShift Administration
+    - Red Hat Certified Specialist in Enterprise Application Server Administration
+    - Red Hat Certified Specialist in Ansible Automation
+- issuer: Anthropic
+  logo: anthropic.svg
+  held: [Claude Certified Architect – Professional]
+- issuer: Oracle
+  logo: oracle.svg
+  held: [Sun x86 System Support Consultant]
+- issuer: HPE
+  logo: hpe.svg
+  held: [Accredited Technical Professional]
+- issuer: Veeam
+  logo: veeam.svg
+  held: [Sales and Technical Professional]

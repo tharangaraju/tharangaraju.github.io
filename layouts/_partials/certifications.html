@@ -1,0 +1,14 @@
+<ul class="certs">
+  {{- range hugo.Data.certifications }}
+  <li class="cert{{ if .wide }} cert-wide{{ end }}">
+    {{- with .logo }}
+    <img class="cert-logo" src="{{ printf "images/logos/%s" . | relURL }}" alt="">
+    {{- end }}
+    <strong>{{ .issuer }}</strong>
+    {{- range .held }}
+    <span>{{ . }}</span>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+<p class="certs-note">Logos and names are trademarks of their respective owners and don't imply partnership or endorsement.</p>

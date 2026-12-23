@@ -1,0 +1,73 @@
+baseURL: https://tharangarathnayaka.info/
+title: Tharanga Rathnayaka
+locale: en-GB
+theme: PaperMod
+enableRobotsTXT: true
+
+pagination:
+  pagerSize: 10
+
+outputs:
+  home: [HTML, RSS]
+  section: [HTML, RSS]
+
+menu:
+  main:
+    - {identifier: home, name: Home, url: /, weight: 10}
+    - {identifier: about, name: About, url: /about/, weight: 20}
+    - {identifier: consulting, name: Consulting, url: /consulting/, weight: 25}
+    - {identifier: experience, name: Experience, url: /experience/, weight: 30}
+    - {identifier: blog, name: Blog, url: /blog/, weight: 40}
+    - {identifier: contact, name: Contact, url: /contact/, weight: 50}
+
+params:
+  env: production
+  author: Tharanga Rathnayaka
+  description: >-
+    Principal Solutions Architect in Kuwait, working with Linux, open source,
+    cloud and Kubernetes.
+  mainSections: [blog]
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+  ShowShareButtons: false
+
+  profileMode:
+    enabled: true
+    title: Tharanga Rathnayaka
+    subtitle: >-
+      Principal Solutions Architect in Kuwait. I work with Linux, open source,
+      cloud and Kubernetes, turning complex technology challenges into practical
+      business solutions.
+    imageUrl: images/profile.jpg
+    imageTitle: Tharanga Rathnayaka
+    imageWidth: 180
+    imageHeight: 180
+    buttons:
+      - {name: Consulting, url: /consulting/}
+      - {name: Experience, url: /experience/}
+      - {name: Blog, url: /blog/}
+      - {name: Contact, url: /contact/}
+
+  socialIcons:
+    - {name: linkedin, title: LinkedIn, url: "https://www.linkedin.com/in/tharangarathnayaka"}
+    - {name: email, title: Email, url: "mailto:tharanga.rathnayaka@outlook.com"}
+    - {name: rss, title: RSS, url: /blog/index.xml}
+
+  # Colourful tiles on the home page
+  homeTiles:
+    - title: IT business consulting
+      text: "Enterprise architecture, cloud, containers, automation and AI, starting with your business needs."
+      colour: sunset
+      url: /consulting/
+      wide: true
+    - {title: Cloud, text: "AWS, Azure, Google Cloud", colour: blue, url: "/experience/#technical-skills"}
+    - {title: Containers and automation, text: "OpenShift, Kubernetes, SUSE Rancher, Ansible", colour: pink, url: "/experience/#technical-skills"}
+    - {title: Linux and Unix, text: "Red Hat, Oracle Linux, AlmaLinux, SUSE, Debian, HP-UX", colour: orange, url: "/experience/#technical-skills"}
+    - {title: Virtualisation, text: "OpenStack, Red Hat Virtualization, Oracle KVM, Oracle VM, VMware", colour: green, url: "/experience/#technical-skills"}
+    - title: Solving the right problem is the real achievement.
+      text: Technology is the enabler.
+      colour: violet
+      url: /about/
+      wide: true

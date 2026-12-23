@@ -1,0 +1,17 @@
+{{- /* Page layout that shows each second-level heading as its own card. */ -}}
+{{- define "main" }}
+<article class="post-single cards-page">
+  <header class="post-header">
+    <h1 class="post-title gradient-text">{{ .Title }}</h1>
+  </header>
+  {{- $parts := split (partial "anchored_headings.html" .Content) "<h2" }}
+  <div class="post-content md-content">
+    {{- with index $parts 0 | strings.TrimSpace }}
+    <section class="card card-intro">{{ . | safeHTML }}</section>
+    {{- end }}
+    {{- range after 1 $parts }}
+    <section class="card">{{ printf "<h2%s" . | safeHTML }}</section>
+    {{- end }}
+  </div>
+</article>
+{{- end }}

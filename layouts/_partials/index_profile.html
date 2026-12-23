@@ -1,0 +1,31 @@
+{{- /* Home page: overrides PaperMod's profile mode with a hero and colourful tiles. */ -}}
+{{- with site.Params.profileMode }}
+<div class="home">
+  <section class="hero">
+    <img class="hero-photo" src="{{ .imageUrl | absURL }}" alt="{{ .imageTitle }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}">
+    <h1 class="gradient-text">{{ .title }}</h1>
+    <p class="hero-text">{{ .subtitle }}</p>
+    <div class="buttons">
+      {{- range $i, $b := .buttons }}
+      <a class="button{{ if eq $i 0 }} button-main{{ end }}" href="{{ $b.url | relURL }}">{{ $b.name }}</a>
+      {{- end }}
+    </div>
+    {{ partial "social_icons.html" }}
+  </section>
+  <section class="tiles" aria-label="Highlights">
+    {{- range site.Params.homeTiles }}
+    <a class="tile tile-{{ .colour }}{{ if .wide }} tile-wide{{ end }}" href="{{ .url | relURL }}">
+      <h2>{{ .title }}</h2>
+      {{- with .text }}<p>{{ . }}</p>{{ end }}
+    </a>
+    {{- end }}
+    {{- range first 1 (where site.RegularPages "Section" "blog") }}
+    <a class="tile tile-plain tile-wide" href="{{ .RelPermalink }}">
+      <span class="tile-label">Blog</span>
+      <h2 class="gradient-text">{{ .Title }}</h2>
+      <p>{{ .Summary | plainify | htmlUnescape | truncate 160 }}</p>
+    </a>
+    {{- end }}
+  </section>
+</div>
+{{- end }}

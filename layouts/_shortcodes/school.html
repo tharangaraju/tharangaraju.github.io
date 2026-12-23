@@ -1,0 +1,8 @@
+<div class="school">
+  <span class="school-logo"><img src="{{ printf "images/education/%s" (.Get "logo") | relURL }}" alt=""></span>
+  <div>
+    <strong>{{ with .Get "url" }}<a href="{{ . }}">{{ $.Get "name" }}</a>{{ else }}{{ .Get "name" }}{{ end }}</strong>
+    <span>{{ .Get "course" }}</span>
+    <span class="school-years">{{ .Get "years" }}</span>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+{{- /* Hobbies page: a photo album built from the page's "photos" folder. */ -}}
+{{- define "main" }}
+{{- $photos := .Resources.Match "photos/*.{jpg,jpeg,png,webp}" }}
+{{- $items := slice }}
+{{- range $photos }}
+  {{- $img := .Fit "1200x1200 webp q82" }}
+  {{- $caption := cond (eq .Title .Name) "" .Title }}
+  {{- $alt := path.BaseName .Name | replaceRE `^\d+-` "" | humanize }}
+  {{- $items = $items | append (dict "img" $img "caption" $caption "alt" $alt) }}
+{{- else }}
+  {{- range seq 6 }}{{ $items = $items | append (dict "sample" .) }}{{ end }}
+{{- end }}
+{{- /* Alternate between one and two photos on a page. */ -}}
+{{- $pages := slice }}
+{{- $rest := $items }}
+{{- $size := 1 }}
+{{- range seq (len $items) }}
+  {{- if $rest }}
+    {{- $pages = $pages | append (dict "photos" (first $size $rest)) }}
+    {{- $rest = after $size $rest }}
+    {{- $size = sub 3 $size }}
+  {{- end }}
+{{- end }}
+<article class="post-single cards-page hobbies">
+  <header class="post-header">
+    <h1 class="post-title gradient-text">{{ .Title }}</h1>
+    <div class="hobbies-intro">{{ .Content }}</div>
+  </header>
+  <section class="album" aria-label="Photography album">
+    <div class="book">
+      <div class="page page-cover">
+        <h2>Photography</h2>
+        <p>{{ site.Title }}</p>
+      </div>
+      {{- range $i, $page := $pages }}
+      <div class="page paper-{{ mod $i 6 }}">
+        {{- range $page.photos }}
+        <figure class="print{{ if eq (len $page.photos) 2 }} print-small{{ end }}">
+          {{- $alt := .alt }}
+          {{- with .img }}
+          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}">
+          {{- else }}
+          <div class="sample sample-{{ .sample }}">Your photo here</div>
+          {{- end }}
+          {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+        </figure>
+        {{- end }}
+      </div>
+      {{- end }}
+      {{- if eq (mod (len $pages) 2) 1 }}
+      <div class="page page-filler paper-{{ mod (len $pages) 6 }}"></div>
+      {{- end }}
+      <div class="page page-cover page-back"></div>
+    </div>
+    <div class="album-controls" hidden>
+      <button type="button" class="button" data-turn="-1" aria-label="Previous page">←</button>
+      <span class="album-status" aria-live="polite"></span>
+      <button type="button" class="button button-main" data-turn="1" aria-label="Next page">→</button>
+    </div>
+  </section>
+</article>
+{{- with resources.Get "js/album.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

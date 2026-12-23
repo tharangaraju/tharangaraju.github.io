@@ -16,9 +16,11 @@ Technology is the enabler. Solving the right problem is the real achievement.
 
 ## Education
 
-**BSc in Information Technology**, specialising in Computer Systems and Networking\
-SLIIT, 2008–2011
+{{< school name="SLIIT" url="https://www.sliit.lk/" logo="sliit.svg" course="BSc in Information Technology, specialising in Computer Systems and Networking" years="2008–2011" >}}
+
+{{< school name="Maliyadeva College" logo="maliyadeva-college.png" course="GCE (O/L, A/L), Maths Stream" years="1993–2006" >}}
 
 ## Languages
 
-English, Sinhalese
+{{< language flag="england" name="English" >}}
+{{< language flag="sri-lanka" name="Sinhala" >}}

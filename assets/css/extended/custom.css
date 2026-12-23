@@ -338,7 +338,359 @@ html {
   border-radius: 20px;
 }
 
+/* Education and languages */
+.school {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  margin-bottom: 1.2rem;
+}
+
+/* White in both themes so logos keep their own colours */
+.school-logo {
+  display: flex;
+  flex: 0 0 150px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 96px;
+  padding: 10px;
+  border: 1px solid #e6e6ea;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.school-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+
+.school strong,
+.school div > span {
+  display: block;
+  line-height: 1.5;
+}
+
+.school-years {
+  color: var(--secondary);
+  font-size: 0.92rem;
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 1.6rem 1rem 0;
+}
+
+.language img {
+  width: 32px;
+  height: 24px;
+  margin: 0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.35);
+}
+
+/* Hobbies: photo album */
+.main:has(.album) {
+  max-width: 1128px;
+}
+
+.hobbies-intro {
+  max-width: 620px;
+  margin: 0.8rem auto 0;
+  color: var(--secondary);
+  font-size: 1.15rem;
+  text-wrap: balance;
+}
+
+.album {
+  overflow: hidden;
+  padding: 2.5rem 1.5rem;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 12% 18%, #ffd23f 0, transparent 38%),
+    radial-gradient(circle at 88% 14%, #ff5d8f 0, transparent 42%),
+    radial-gradient(circle at 82% 88%, #7b5cff 0, transparent 45%),
+    radial-gradient(circle at 14% 90%, #12c9b4 0, transparent 45%),
+    #ff9248;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.album-ready .book {
+  position: relative;
+  display: block;
+  width: min(100%, 940px);
+  margin: 0 auto;
+  aspect-ratio: 3 / 2;
+  perspective: 2400px;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: translate 0.8s ease;
+}
+
+/* Centre the closed book */
+.album-ready .book.at-start { translate: -25%; }
+.album-ready .book.at-end { translate: 25%; }
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.leaf.turned {
+  transform: rotateY(-180deg);
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px 18px 18px 4px;
+  background: #fff3d6;
+  box-shadow: 0 10px 30px rgba(40, 10, 60, 0.28);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.side:last-child {
+  border-radius: 18px 4px 4px 18px;
+  transform: rotateY(180deg);
+}
+
+/* Shadow along the spine */
+.side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 9%);
+  pointer-events: none;
+}
+
+.side:last-child::after {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.28), transparent 9%);
+}
+
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  aspect-ratio: 3 / 4;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 2.5px, transparent 3px);
+  background-size: 26px 26px;
+}
+
+.side .page {
+  width: 100%;
+  height: 100%;
+}
+
+.paper-0 { --paper: #ffc928; --tape: #ff4f81; }
+.paper-1 { --paper: #ff6f91; --tape: #ffe066; }
+.paper-2 { --paper: #21c7b7; --tape: #ff8a3d; }
+.paper-3 { --paper: #8c6cff; --tape: #6ff2b0; }
+.paper-4 { --paper: #ff8c42; --tape: #4bc9ff; }
+.paper-5 { --paper: #3fa9ff; --tape: #ffd23f; }
+
+.page-cover {
+  justify-content: center;
+  background: linear-gradient(140deg, #3b1d8f, #c2185b 55%, #e2571e);
+  color: #fff;
+  text-align: center;
+}
+
+.page-cover h2 {
+  padding: 5cqw 7cqw;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  color: inherit;
+  font-size: 10.5cqw;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.page-cover p {
+  margin-top: 6cqw;
+  font-size: 5cqw;
+}
+
+.print {
+  position: relative;
+  margin: 0;
+  padding: 3cqw 3cqw 9cqw;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  rotate: -2.5deg;
+}
+
+.print:nth-child(even) { rotate: 3deg; }
+.page:nth-child(odd) .print:only-child,
+.side:last-child .print:only-child { rotate: 2.5deg; }
+
+/* Strip of tape */
+.print::before {
+  content: "";
+  position: absolute;
+  top: -3cqw;
+  left: 50%;
+  z-index: 1;
+  width: 26cqw;
+  height: 6.5cqw;
+  background: var(--tape);
+  opacity: 0.88;
+  translate: -50%;
+  rotate: -3deg;
+}
+
+.print img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 74cqw;
+  max-height: 88cqw;
+}
+
+.print-small {
+  padding-bottom: 7cqw;
+}
+
+.print-small img {
+  max-width: 62cqw;
+  max-height: 42cqw;
+}
+
+.print figcaption {
+  position: absolute;
+  inset: auto 3cqw 1.5cqw;
+  overflow: hidden;
+  color: #333;
+  font-size: 4cqw;
+  line-height: 1.3;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sample frames, shown only while the photos folder is empty */
+.sample {
+  display: grid;
+  place-items: center;
+  width: 70cqw;
+  height: 82cqw;
+  color: #fff;
+  font-size: 5cqw;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.print-small .sample {
+  width: 60cqw;
+  height: 40cqw;
+}
+
+.sample-1 { background: linear-gradient(#1b2a6b, #d9486e 60%, #f7a13d); }
+.sample-2 { background: linear-gradient(#2b8fd6, #7fd3e8 55%, #2f8f4e); }
+.sample-3 { background: linear-gradient(135deg, #a3195b, #6a2bd9); }
+.sample-4 { background: linear-gradient(#0c1445, #4a2c8a 60%, #0d6e7a); }
+.sample-5 { background: linear-gradient(135deg, #0f7a4b, #9bbf30); }
+.sample-6 { background: linear-gradient(135deg, #c9401c, #f0a81f); }
+
+.album-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+}
+
+.album-controls[hidden] {
+  display: none;
+}
+
+.album-controls .button {
+  padding: 0.5rem 1.4rem;
+  border: 0;
+  background: #fff;
+  color: #1d1d1f;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.album-controls .button-main {
+  background: #1d1d1f;
+  color: #fff;
+}
+
+.album-controls .button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.album-status {
+  min-width: 5em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1d1d1f;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* One page at a time on small screens */
+@media (max-width: 700px) {
+  .album {
+    padding: 1.4rem 1rem;
+    border-radius: 24px;
+  }
+
+  .album-ready .book {
+    aspect-ratio: 3 / 4;
+  }
+
+  .album-ready .book.at-start {
+    translate: none;
+  }
+
+  .leaf {
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .album-ready .book {
+    transition: none;
+  }
+}
+
 @media (max-width: 600px) {
+  .school {
+    gap: 0.9rem;
+  }
+
+  .school-logo {
+    flex-basis: 96px;
+    height: 80px;
+    padding: 8px;
+  }
+
   .hero {
     padding: 1.5rem 0 2.5rem;
   }
@@ -352,12 +704,17 @@ html {
     padding: 1.6rem;
   }
 
+  /* The site name already links to Home, so save the space */
+  .menu li:first-child {
+    display: none;
+  }
+
   .menu {
-    column-gap: 10px;
+    column-gap: 9px;
   }
 
   .menu a {
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .certs {

@@ -2,7 +2,7 @@
 {{- with site.Params.profileMode }}
 <div class="home">
   <section class="hero">
-    <img class="hero-photo" src="{{ .imageUrl | absURL }}" alt="{{ .imageTitle }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}">
+    <img class="hero-photo" src="{{ .imageUrl | relURL }}" alt="{{ .imageTitle }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}">
     <h1 class="gradient-text">{{ .title }}</h1>
     <p class="hero-text">{{ .subtitle }}</p>
     <div class="buttons">
